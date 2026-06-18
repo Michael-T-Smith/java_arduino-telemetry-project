@@ -1,0 +1,6 @@
+# Compile Sketch
+arduino-cli compile --fqbn (fully qualified board name) arduino:avr:mega:cpu=atmega2560 /home/disposableperson/Programming/arduino/HIL_Project/ --output-dir ./build
+ 
+# Upload Sketch
+arduino-cli upload --fqbn (fully qualified board name) arduino:avr:mega:cpu=atmega2560 --port /dev/ttyACM0 --input-dir ./build
+
