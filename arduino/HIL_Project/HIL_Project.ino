@@ -14,7 +14,7 @@ void setup() {
 
 void loop(){
   int sensor = analogRead(KNOB_PIN);
-
+   char buffer[23];
   if(sensor <= THRESHOLD) {
     digitalWrite(GREEN_LED, LOW);
     digitalWrite(RED_LED,HIGH);
@@ -25,11 +25,7 @@ void loop(){
     STATE = "OK";
   };
 
-  Serial.print("Value: ");
-  Serial.println(sensor);
-
-  Serial.print("State: ");
-  Serial.println(STATE);
-
+  snprintf(buffer, sizeof(buffer), "STATE=%s,STATUS=%d", STATE.c_str(), sensor);  
+  Serial.println(buffer);
   delay(2000);
 }

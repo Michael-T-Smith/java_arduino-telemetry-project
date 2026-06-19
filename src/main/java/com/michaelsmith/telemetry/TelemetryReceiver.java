@@ -4,7 +4,9 @@ import com.fazecast.jSerialComm.*;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.IOException;
-
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.ArrayList;
 
 public class TelemetryReceiver {
     private int BAUD_RATE = 9600;
@@ -29,9 +31,10 @@ public class TelemetryReceiver {
             while (true) {
                 String line = reader.readLine();
                 if (line != null) {
-                    System.out.println("Arduino Message: " + line);
+                    normalizeData(line);
+                    //to-do Create TelemetryPacket
                 }
-            } 
+            }
            } else {
                 System.out.println("reader not ready..");
             }
@@ -42,6 +45,24 @@ public class TelemetryReceiver {
             serialPort.closePort();
 
         }
+    }
+
+    private ArrayList<String> normalizeData(String str){
+       ArrayList<String> data = new ArrayList();
+       Pattern regex = Pattern.compile("=(.*?)(?=,|$)");
+       Matcher matcher = regex.matcher(str);
+
+       while(matcher.find()) {
+        String value = matcher.group(1).trim();
+        data.add(value);
+       }
+
+       if(data.size() < 2){
+           data.add("");
+       }
+       System.out.println(data.toString());
+        
+        return data;    
     }
 
 

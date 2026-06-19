@@ -1,2 +1,2 @@
-arduino-cli compile --fqbn arduino:avr:mega:cpu=atmega2560 /home/disposableperson/Programming/arduino/HIL_Project/ --output-dir /home/disposableperson/Programming/arduino/HIL_Project/build
+arduino-cli compile --fqbn arduino:avr:mega:cpu=atmega2560 /home/disposableperson/Programming/Java Stack/Java/java-telemetry/arduino/HIL_Project/ --output-dir /home/disposableperson/Programming/Java Stack/Java/java-telemetry/arduino/HIL_Project/build
 
