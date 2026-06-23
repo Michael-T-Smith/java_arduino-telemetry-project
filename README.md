@@ -86,5 +86,5 @@ The Arduino provides hardware level interaction while Java provides software lev
 ![Hardware Setup](docs/telemetry_demo.gif)
 
 ### Java Telemetry Receiver
-![Java Output](docs/Telemetry_screenshot.jpg)
+![Java Output](docs/telemetry_screenshot_1.jpg)
 
