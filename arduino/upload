@@ -1,2 +1,0 @@
-arduino-cli upload --fqbn arduino:avr:mega:cpu=atmega2560 --port /dev/ttyACM0 --input-dir /home/disposableuser/Programming/arduino/HIL_Project/build/
-

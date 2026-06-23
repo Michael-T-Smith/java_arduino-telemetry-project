@@ -9,14 +9,17 @@ import java.util.regex.Pattern;
 import java.util.ArrayList;
 
 public class TelemetryReceiver {
-    private int BAUD_RATE = 9600;
-    private String PORT = "/dev/ttyACM0";
+    private final int baudRate;
+    private final String portName;
 
     private final SerialPort serialPort;
 
-    public TelemetryReceiver() {
-        serialPort = SerialPort.getCommPort(PORT);
-        serialPort.setBaudRate(BAUD_RATE);
+    public TelemetryReceiver(String portName, int baudRate) {
+        this.baudRate = baudRate;
+        this.portName = portName;
+
+        serialPort = SerialPort.getCommPort(portName);
+        serialPort.setBaudRate(baudRate);
         serialPort.setComPortTimeouts(SerialPort.TIMEOUT_READ_SEMI_BLOCKING, 5000,0);
     }
 
@@ -29,10 +32,11 @@ public class TelemetryReceiver {
             BufferedReader reader = new BufferedReader(new InputStreamReader(serialPort.getInputStream()));
            if (reader.ready()){
             while (true) {
-                String line = reader.readLine();
-                if (line != null) {
-                    normalizeData(line);
-                    //to-do Create TelemetryPacket
+                while(serialPort.isOpen()){
+                    String line = reader.readLine();
+                    if (line != null) {
+                        normalizeData(line); 
+                    }
                 }
             }
            } else {

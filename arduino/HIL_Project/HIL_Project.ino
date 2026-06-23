@@ -1,15 +1,18 @@
 const int GREEN_LED = 3;
 const int RED_LED = 2;
 const int KNOB_PIN = A0;
-
+const int BAUD_RATE = 9600;
 const int THRESHOLD = 500;
-static String STATE;
+const int INTERVAL_RATE = 2000;
+
+String STATE;
+
 void setup() {
   pinMode(GREEN_LED, OUTPUT);
   pinMode(RED_LED, OUTPUT);
   
 
-  Serial.begin(9600);
+  Serial.begin(BAUD_RATE);
 }
 
 void loop(){
@@ -27,5 +30,5 @@ void loop(){
 
   snprintf(buffer, sizeof(buffer), "STATE=%s,STATUS=%d", STATE.c_str(), sensor);  
   Serial.println(buffer);
-  delay(2000);
+  delay(INTERVAL_RATE);
 }

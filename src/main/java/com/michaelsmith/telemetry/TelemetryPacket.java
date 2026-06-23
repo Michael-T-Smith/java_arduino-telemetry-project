@@ -1,19 +1,22 @@
 package com.michaelsmith.telemetry;
 
-import java.util.ArrayList;
-
 
 public class TelemetryPacket {
-    ArrayList<TelemetryPacket> event_list = new ArrayList();
-    String status;
-    int actuator_value;
-    Time
+    private final String state;
+    private final int sensorValue;
+   
 
-    TelemetryPacket(String status, int actuator_value) {
-        this.status = status; 
-        this.actuator_value = actuator_value;
-        this.event_list.add(this);
-    
+    TelemetryPacket(String state, int sensorValue) {
+        this.state = state; 
+        this.sensorValue = sensorValue; 
+    }
+
+    public String getState() {
+        return state;
+    }
+
+    public int getSensorValue(){
+        return sensorValue;
     }
     
 
